@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.2 (2026-12-07)
+
+### Changed
+
+- **Pinned FAISS upgraded from v1.15.1 to v1.16.1** (commit
+  `44f29b1cbd60a48af764a37d2eacf3fbe3bd004f`). Nothing this library calls
+  changed in the upstream C API. Index files saved with v1.15.1 load
+  unchanged. Upgrading triggers one FAISS rebuild; the old
+  `~/.cache/faiss_ex/faiss-v1.15.1/` directory is no longer used and can be
+  deleted. GPU builds still require CUDA 12 or newer; the GPU test suite
+  passes on a DGX Spark (GB10, aarch64, CUDA 13.0).
+
 ## v0.4.1 (2026-11-01)
 
 First release verified on real GPU hardware (DGX Spark: GB10, aarch64,

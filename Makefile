@@ -15,8 +15,8 @@
 #   MIX_APP_PATH    - set by elixir_make
 
 # The pinned FAISS release. CI derives its cache keys from FAISS_DEFAULT_REV.
-FAISS_DEFAULT_REV := v1.15.1
-FAISS_DEFAULT_SHA := 75c755c5a1fc854756aaf3bd1131213aeb21d8d1
+FAISS_DEFAULT_REV := v1.16.1
+FAISS_DEFAULT_SHA := 44f29b1cbd60a48af764a37d2eacf3fbe3bd004f
 
 FAISS_GIT_REPO ?= https://github.com/facebookresearch/faiss.git
 FAISS_GIT_REV  ?= $(FAISS_DEFAULT_REV)
