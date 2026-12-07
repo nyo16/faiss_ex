@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-Elixir NIF bindings for FAISS (Facebook AI Similarity Search) via the C API (`libfaiss_c`). No external dependencies beyond `elixir_make`. Supports vector similarity search (L2, inner product), index factory, k-means clustering, and optional CUDA GPU support (CUDA 12.x required). FAISS is pinned at v1.15.1 via `FAISS_DEFAULT_REV`, with `FAISS_DEFAULT_SHA` holding the commit the tag must resolve to (verified post-clone and on every `make`; tags are mutable refs). The `Makefile` is the single source of every build default — `mix.exs` has no `make_env`; make inherits the caller's environment, and CI derives its cache keys from `FAISS_DEFAULT_REV`.
+Elixir NIF bindings for FAISS (Facebook AI Similarity Search) via the C API (`libfaiss_c`). No external dependencies beyond `elixir_make`. Supports vector similarity search (L2, inner product), index factory, k-means clustering, and optional CUDA GPU support (CUDA 12.x required). FAISS is pinned at v1.16.1 via `FAISS_DEFAULT_REV`, with `FAISS_DEFAULT_SHA` holding the commit the tag must resolve to (verified post-clone and on every `make`; tags are mutable refs). The `Makefile` is the single source of every build default — `mix.exs` has no `make_env`; make inherits the caller's environment, and CI derives its cache keys from `FAISS_DEFAULT_REV`.
 
 ## Build & Test Commands
 

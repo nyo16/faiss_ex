@@ -126,8 +126,8 @@ FAISS_PREFIX=/opt/faiss mix compile
 | `FAISS_OPT_LEVEL` | `dd` | SIMD optimization level: `dd` or `generic` (see below). Only used when building from source |
 | `USE_CUDA` | `false` | Set to `true` to enable GPU support (CUDA 12+) |
 | `FAISS_GIT_REPO` | `https://github.com/facebookresearch/faiss.git` | FAISS git repository, `https://` only (ignored when `FAISS_PREFIX` is set) |
-| `FAISS_GIT_REV` | `v1.15.1` | FAISS version tag or commit (ignored when `FAISS_PREFIX` is set) |
-| `FAISS_GIT_SHA` | commit of `v1.15.1` | Commit `FAISS_GIT_REV` must resolve to; checked after cloning and on every build. Empty skips the check (with a warning) |
+| `FAISS_GIT_REV` | `v1.16.1` | FAISS version tag or commit (ignored when `FAISS_PREFIX` is set) |
+| `FAISS_GIT_SHA` | commit of `v1.16.1` | Commit `FAISS_GIT_REV` must resolve to; checked after cloning and on every build. Empty skips the check (with a warning) |
 | `LIBOMP_PREFIX` | `brew --prefix libomp` | macOS only: the libomp keg FAISS and the NIF use |
 
 ### SIMD optimization
@@ -610,7 +610,7 @@ USE_CUDA=true CUDAARCHS=121 mix compile   # e.g. NVIDIA GB10 (DGX Spark)
 Verified on a DGX Spark (GB10, aarch64, CUDA 13.0): full suite including
 `--include cuda` passes, and GPU search results match CPU.
 
-> **Note:** FAISS 1.12.0+ (including the pinned v1.15.1) requires **CUDA 12 or newer** — CUDA 11 support was dropped upstream. If you are stuck on CUDA 11, build with `FAISS_GIT_REV=v1.11.0`.
+> **Note:** FAISS 1.12.0+ (including the pinned v1.16.1) requires **CUDA 12 or newer** — CUDA 11 support was dropped upstream. If you are stuck on CUDA 11, build with `FAISS_GIT_REV=v1.11.0`.
 
 ### Moving indexes to GPU
 

@@ -169,7 +169,7 @@ static ERL_NIF_TERM make_error_msg(ErlNifEnv *env, const char *msg) {
 
 static ERL_NIF_TERM make_faiss_error(ErlNifEnv *env, const char *fallback) {
     /* Relies on faiss_get_last_error() being thread-local (verified for
-     * v1.15.1: c_api/error_impl.cpp) so concurrent NIF calls on different
+     * v1.16.1: c_api/error_impl.cpp) so concurrent NIF calls on different
      * dirty-scheduler threads cannot cross-contaminate error messages.
      * Re-verify when bumping FAISS_GIT_REV. */
     const char *err = faiss_get_last_error();
@@ -330,10 +330,12 @@ static char *dup_cstr(const ErlNifBinary *bin) {
 }
 
 /* Rejects reconstruction keys that FAISS will not bounds-check safely.
- * IndexFlat::reconstruct tests only `key < ntotal`, which every negative key
- * passes, so a negative key reads before the codes array and returns heap
- * contents as vector data. Verified against v1.14.3 (reconstruct([-1, -5])
- * yields garbage floats with no error); the check is unchanged in v1.15.1.
+ * Before v1.16.1 IndexFlat::reconstruct tested only `key < ntotal`, which
+ * every negative key passes, so a negative key read before the codes array
+ * and returned heap contents as vector data (verified against v1.14.3 and
+ * v1.15.1: reconstruct([-1, -5]) yields garbage floats with no error).
+ * v1.16.1 checks `key >= 0` there; the check stays for older FAISS
+ * (FAISS_GIT_REV, FAISS_PREFIX) and one error message on every index type.
  * INT64_MAX is rejected too: IndexFlatCodes::reconstruct(key) is
  * reconstruct_n(key, 1), whose `i0 + ni <= ntotal` signed-overflows there
  * and passes. The upper bound stays FAISS's job -- it needs ntotal, which
@@ -357,7 +359,8 @@ static int keys_in_range(const idx_t *keys, ErlNifSInt64 n) {
  * Only IndexFlat (IndexFlatCodes) and IndexIVF override reconstruct_n with
  * an up-front range check and no parallel region, so only they get the
  * batched call, and only after the caller has checked the range against
- * ntotal under the lock. Re-verify both overrides when bumping FAISS. */
+ * ntotal under the lock. Re-verify both overrides when bumping FAISS
+ * (last: v1.16.1, both unchanged). */
 static int has_safe_reconstruct_n(FaissIndex *index) {
     return faiss_IndexFlat_cast(index) != NULL || faiss_IndexIVF_cast(index) != NULL;
 }
@@ -773,7 +776,7 @@ static ERL_NIF_TERM nif_reconstruct_batch_impl(ErlNifEnv *env, int argc, const E
     /* IndexIVF::reconstruct_n writes only the rows whose *id* lies in the
      * key range; on an IVF filled by add_with_ids with sparse ids, the
      * other rows are never written, and returning them would leak
-     * uninitialized heap memory (verified v1.15.1). Tag every row first;
+     * uninitialized heap memory (verified v1.15.1, same code in v1.16.1). Tag every row first;
      * a row still tagged afterwards had no vector with that id. */
     if (batched) {
         for (ErlNifSInt64 i = 0; i < n; i++) {
